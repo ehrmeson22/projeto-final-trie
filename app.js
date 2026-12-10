@@ -1,8 +1,11 @@
+// Palavra inicial para que a árvore já apareça preenchida ao abrir a página.
 const palavrasIniciais = ["casa"];
 
+// Cria a Trie e carrega as palavras iniciais nela.
 const trie = new Trie();
 palavrasIniciais.forEach((palavra) => trie.inserir(palavra));
 
+// Guarda referências aos elementos HTML que a aplicação precisa atualizar.
 const searchInput = document.querySelector("#search-input");
 const suggestionsList = document.querySelector("#suggestions");
 const searchStatus = document.querySelector("#search-status");
@@ -16,8 +19,10 @@ const treeViewport = document.querySelector("#trie-viewport");
 const treeSummary = document.querySelector("#tree-summary");
 const treeWordCount = document.querySelector("#tree-word-count");
 
+// SVG exige que os elementos sejam criados no namespace próprio.
 const svgNamespace = "http://www.w3.org/2000/svg";
 
+/** Cria um elemento SVG e aplica seus atributos, como posição, tamanho e classe. */
 function criarElementoSvg(nome, atributos = {}) {
   const elemento = document.createElementNS(svgNamespace, nome);
   for (const [chave, valor] of Object.entries(atributos)) {
@@ -26,6 +31,10 @@ function criarElementoSvg(nome, atributos = {}) {
   return elemento;
 }
 
+/**
+ * Desenha a Trie atual dentro do SVG: calcula as posições dos nós,
+ * liga pais e filhos e destaca o caminho da inserção mais recente.
+ */
 function desenharTrie() {
   treeSvg.replaceChildren();
 
@@ -33,6 +42,8 @@ function desenharTrie() {
   let folhas = 0;
   let profundidadeMaxima = 0;
 
+  // Calcula as coordenadas recursivamente. Folhas recebem posições horizontais;
+  // cada nó pai fica centralizado em relação aos seus filhos.
   function posicionar(no, profundidade = 0, pai = null) {
     profundidadeMaxima = Math.max(profundidadeMaxima, profundidade);
     const filhos = Array.from(no.filhos.values());
@@ -64,8 +75,10 @@ function desenharTrie() {
   treeSvg.style.width = `${largura}px`;
 
   const ultimaInsercao = trie.ultimaInsercao;
+  // Permite descobrir, ao desenhar cada nó, se ele é novo ou reaproveitado.
   const caminhoAtual = new Map((ultimaInsercao?.caminho || []).map((item) => [item.no, item]));
 
+  // Desenha primeiro as linhas para que os círculos apareçam sobre elas.
   for (const item of nos) {
     if (!item.pai) continue;
     const pai = posicoes.get(item.pai);
@@ -78,6 +91,7 @@ function desenharTrie() {
     }));
   }
 
+  // Desenha a raiz, os círculos com as letras e os marcadores de fim de palavra.
   for (const item of nos) {
     const no = item.no;
     const destaque = caminhoAtual.get(no);
@@ -137,11 +151,13 @@ function desenharTrie() {
   treeSummary.textContent = `“${ultimaInsercao.palavra}” ${partes.join(" e ")}.`;
 }
 
+/** Atualiza o número de palavras exibido na seção de busca. */
 function atualizarContagem() {
   const total = trie.palavras.size;
   wordCount.textContent = `${total} ${total === 1 ? "palavra" : "palavras"}`;
 }
 
+/** Consulta a Trie com o prefixo digitado e monta a lista de sugestões no HTML. */
 function mostrarSugestoes() {
   const prefixo = searchInput.value.trim();
   suggestionsList.replaceChildren();
@@ -178,6 +194,7 @@ function mostrarSugestoes() {
   }
 }
 
+// Atualiza as sugestões a cada alteração no campo de busca.
 searchInput.addEventListener("input", mostrarSugestoes);
 
 document.querySelector("#clear-search").addEventListener("click", () => {
@@ -186,6 +203,7 @@ document.querySelector("#clear-search").addEventListener("click", () => {
   searchInput.focus();
 });
 
+// O botão verifica uma palavra completa, não apenas se ela existe como prefixo.
 document.querySelector("#exact-search-button").addEventListener("click", () => {
   const palavra = searchInput.value.trim();
   if (!palavra) {
@@ -201,6 +219,7 @@ document.querySelector("#exact-search-button").addEventListener("click", () => {
   exactSearchResult.className = existe ? "success-message" : "error-message";
 });
 
+// Limpa os dados e redesenha a página com uma Trie vazia.
 document.querySelector("#clear-trie").addEventListener("click", () => {
   trie.limpar();
   searchInput.value = "";
@@ -213,6 +232,7 @@ document.querySelector("#clear-trie").addEventListener("click", () => {
   desenharTrie();
 });
 
+/** Insere uma palavra e sincroniza mensagens, contagem, sugestões e desenho. */
 function inserirNaAplicacao(palavra) {
   if (!palavra) {
     addStatus.textContent = "Digite uma palavra antes de inserir.";
@@ -236,6 +256,7 @@ function inserirNaAplicacao(palavra) {
   return true;
 }
 
+// Trata o envio do formulário de inserção sem recarregar a página.
 addForm.addEventListener("submit", (event) => {
   event.preventDefault();
   if (inserirNaAplicacao(newWordInput.value.trim())) {
@@ -245,9 +266,11 @@ addForm.addEventListener("submit", (event) => {
   }
 });
 
+// Os botões de exemplo usam a mesma rotina do formulário de inserção.
 document.querySelectorAll(".example-chip").forEach((botao) => {
   botao.addEventListener("click", () => inserirNaAplicacao(botao.dataset.word));
 });
 
+// Renderiza o estado inicial da aplicação.
 atualizarContagem();
 desenharTrie();
