@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Demonstração interativa de autocomplete usando uma Trie em JavaScript." />
+    <title>Autocomplete com Trie</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="trie.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Estrutura de dados · JavaScript</p>
+        <h1>Autocomplete com Trie</h1>
+        <p class="intro">Digite um prefixo para encontrar palavras armazenadas na estrutura. Você também pode adicionar palavras e testar a busca exata.</p>
+      </header>
+
+      <section class="panel search-panel" aria-labelledby="search-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Demonstração</p>
+            <h2 id="search-title">Buscar por prefixo</h2>
+          </div>
+          <span class="count-badge" id="word-count">0 palavras</span>
+        </div>
+
+        <label class="field-label" for="search-input">Digite uma ou mais letras</label>
+        <div class="search-box">
+          <span class="search-mark" aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="Ex.: ca" autocomplete="off" spellcheck="false" />
+          <button class="clear-button" id="clear-search" type="button" aria-label="Limpar busca">Limpar</button>
+        </div>
+        <p class="helper-text" id="search-status" aria-live="polite">Digite um prefixo para ver sugestões.</p>
+        <ul class="suggestions" id="suggestions" aria-label="Sugestões"></ul>
+
+        <div class="exact-search">
+          <button class="text-button" id="exact-search-button" type="button">Verificar palavra exata</button>
+          <span id="exact-search-result" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <section class="panel add-panel" aria-labelledby="add-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Experimente</p>
+            <h2 id="add-title">Adicionar palavra</h2>
+          </div>
+        </div>
+        <form id="add-form" class="add-form">
+          <label class="visually-hidden" for="new-word">Nova palavra</label>
+          <input id="new-word" type="text" placeholder="Ex.: casinha" autocomplete="off" maxlength="40" />
+          <button class="primary-button" type="submit">Inserir na Trie</button>
+        </form>
+        <p class="helper-text" id="add-status" aria-live="polite">A palavra será adicionada caractere por caractere.</p>
+      </section>
+
+      <section class="concepts" aria-labelledby="concepts-title">
+        <div class="concepts-heading">
+          <p class="eyebrow">O que acontece por trás</p>
+          <h2 id="concepts-title">Três operações da Trie</h2>
+        </div>
+        <div class="concept-grid">
+          <article class="concept-card">
+            <span class="step-number">01</span>
+            <h3>Inserção</h3>
+            <p>Cada letra segue para um nó. Prefixos iguais compartilham o mesmo caminho.</p>
+          </article>
+          <article class="concept-card">
+            <span class="step-number">02</span>
+            <h3>Busca exata</h3>
+            <p>Além de encontrar todas as letras, a Trie confere se o último nó marca o fim de uma palavra.</p>
+          </article>
+          <article class="concept-card">
+            <span class="step-number">03</span>
+            <h3>Busca por prefixo</h3>
+            <p>A Trie encontra o nó do prefixo e percorre os ramos abaixo dele para montar as sugestões.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer>As operações percorrem os caracteres informados: para uma palavra de tamanho L, inserção e busca levam O(L).</footer>
+    </main>
+  </body>
+</html>
