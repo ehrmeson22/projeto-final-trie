@@ -22,6 +22,7 @@ raiz
              └─ o*  (carro)
 ```
 
+
 O símbolo `*` indica o fim de uma palavra. Isso é importante porque um caminho pode existir sem formar uma palavra completa: `cas` é prefixo de `casa` e `caso`, mas só será uma palavra se o nó de `s` também estiver marcado como fim.
 
 Cada nó deste projeto contém:
@@ -29,6 +30,9 @@ Cada nó deste projeto contém:
 - `filhos`: um `Map` com os próximos caracteres e seus nós;
 - `fimDaPalavra`: um valor que informa se uma palavra termina naquele nó;
 - `palavra`: o texto original, usado para exibir a sugestão com acentos e capitalização preservados.
+
+
+<img width="542" height="492" alt="image" src="https://github.com/user-attachments/assets/1b3bfeff-5456-420b-a1d5-78adeceb5ddb" />
 
 ## 2. Principais operações
 
