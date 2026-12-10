@@ -31,9 +31,6 @@ Cada nó deste projeto contém:
 - `fimDaPalavra`: um valor que informa se uma palavra termina naquele nó;
 - `palavra`: o texto original, usado para exibir a sugestão com acentos e capitalização preservados.
 
-
-<img width="542" height="492" alt="image" src="https://github.com/user-attachments/assets/1b3bfeff-5456-420b-a1d5-78adeceb5ddb" />
-
 ## 2. Principais operações
 
 ### Inserção
