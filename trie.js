@@ -7,10 +7,12 @@ function normalizar(texto) {
 }
 
 class NoTrie {
-  constructor() {
+  constructor(caractere = "") {
+    this.caractere = caractere;
     this.filhos = new Map();
     this.fimDaPalavra = false;
     this.palavra = null;
+    this.passagens = 0;
   }
 }
 
@@ -18,6 +20,13 @@ class Trie {
   constructor() {
     this.raiz = new NoTrie();
     this.palavras = new Map();
+    this.ultimaInsercao = null;
+  }
+
+  limpar() {
+    this.raiz = new NoTrie();
+    this.palavras.clear();
+    this.ultimaInsercao = null;
   }
 
   inserir(palavra) {
@@ -25,19 +34,28 @@ class Trie {
     const chave = normalizar(original);
 
     if (!chave) return false;
-    if (this.palavras.has(chave)) return false;
+    if (this.palavras.has(chave)) {
+      this.ultimaInsercao = { palavra: original, caminho: [], duplicada: true };
+      return false;
+    }
 
     let atual = this.raiz;
+    const caminho = [];
     for (const caractere of chave) {
+      let novo = false;
       if (!atual.filhos.has(caractere)) {
-        atual.filhos.set(caractere, new NoTrie());
+        atual.filhos.set(caractere, new NoTrie(caractere));
+        novo = true;
       }
       atual = atual.filhos.get(caractere);
+      atual.passagens += 1;
+      caminho.push({ no: atual, novo });
     }
 
     atual.fimDaPalavra = true;
     atual.palavra = original;
     this.palavras.set(chave, original);
+    this.ultimaInsercao = { palavra: original, caminho, duplicada: false };
     return true;
   }
 
